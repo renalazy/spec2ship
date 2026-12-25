@@ -112,11 +112,21 @@ If your environment also has domain-specialist skills installed (framework perfo
 
 ---
 
-## Before vs. After Benchmark
+## Before vs. After Benchmark (Real Run)
 
-We evaluate `spec2ship` with controlled A/B runs (same prompt, same model, **without `spec2ship`** vs. **with `spec2ship`**) across doc grounding, UX structure, git hygiene, and deploy readiness.
+We ran a controlled A/B test on the exact same prompt (*Freelancer Invoice Tracker*, zero-dependency Node.js v26, identical model and empty git repo) — **Without `spec2ship`** vs. **With `spec2ship`**.
 
-See [benchmarks/README.md](./benchmarks/README.md) for the reproducible test protocol and scoring rubric. *(Benchmark results & real diffs coming next!)*
+| Check | Without `spec2ship` | With `spec2ship` |
+|---|---|---|
+| Hallucinated / unrequested features | **5** (multi-currency, notes, search, hard deletes) | **0** (6 grilling questions + `[Proposed Default]` tags) |
+| Grounded `SPEC.md` + `AGENTS.md` | None | `SPEC.md` + 44-line `AGENTS.md` (synced per slice) |
+| Loading skeletons, Error Retry, `44px` touch, `prefers-reduced-motion` | None (`0/4`) | All present (`4/4`) |
+| Unsafe `innerHTML` calls in frontend JS | `8` | `0` (`58` `textContent` updates) |
+| Versioned SQL migrations + fail-fast env validation + CSP headers | None (`0/3`) | All present (`3/3`) |
+| Git history | `0` commits, `0` branches (dumped untracked on `main`) | `4` feature branches merged `--no-ff`, Conventional Commits |
+| `.env.example`, `Dockerfile`, SEO/OG metadata, `PASS / FAIL` Ship Gate | None (`0/4`) | All present (`4/4`, verified `PASS`) |
+
+Read the full side-by-side evidence, exact git graphs, and honest trade-offs in [benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md](./benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md) (and see [benchmarks/README.md](./benchmarks/README.md) for the test protocol).
 
 ---
 

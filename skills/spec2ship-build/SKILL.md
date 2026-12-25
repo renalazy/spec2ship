@@ -45,6 +45,7 @@ code, then all APIs, then all UI in one giant unverified batch.
 ### B-05 — Test-Driven Behavior
 Test real behavior, not implementation trivia:
 * For domain logic, calculations, state transitions, permissions, and API handlers: write a failing test first (or immediately alongside) covering the happy path and key edge cases.
+* Keep core unit and handler tests runnable in-process (without requiring live network sockets or external ports) so the default test suite passes cleanly inside strict CI containers and offline sandboxes; isolate live socket/browser verification in a dedicated smoke/E2E check (`B-08`).
 * For bug fixes: always write a failing reproduction test first so the fix is proven and cannot regress.
 * Avoid brittle tests coupled to internal private helper names or meaningless snapshot dumps.
 

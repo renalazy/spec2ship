@@ -55,10 +55,11 @@ Immediately after the spec is approved, create (or update) a concise `AGENTS.md`
 Never dump long generic coding tutorials or copied skill manuals into `AGENTS.md`.
 
 ### S-06 — Hard Scope Gate (No Code Before Approval)
-Do not scaffold projects, install dependencies, create application source files,
-or invoke implementation steps until the user explicitly approves the grounded
-spec and `AGENTS.md` (unless the user explicitly asks for a labeled throwaway
-spike or opts out of planning).
+Drafting `SPEC.md` and `AGENTS.md` for review is encouraged, but do not scaffold
+projects, install dependencies, create application source files, or invoke
+implementation steps until the user explicitly approves the grounded spec and
+`AGENTS.md` (unless the user explicitly asks for a labeled throwaway spike or
+opts out of planning).
 
 ### S-07 — Same-Branch Doc Sync
 When scope, routes, schema, env vars, or commands change during implementation,
