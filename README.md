@@ -19,14 +19,14 @@ Compatible with Antigravity, Claude Code, Cursor, Codex, Gemini CLI, Windsurf, C
 
 ```bash
 # Install all 6 skills globally
-npx skills add <your-username>/spec2ship -g
+npx skills add renalazy/spec2ship -g
 
 # Or install a single module
-npx skills add <your-username>/spec2ship -g --skill spec2ship-scope
-npx skills add <your-username>/spec2ship -g --skill spec2ship-ui
-npx skills add <your-username>/spec2ship -g --skill spec2ship-build
-npx skills add <your-username>/spec2ship -g --skill spec2ship-git
-npx skills add <your-username>/spec2ship -g --skill spec2ship-ship
+npx skills add renalazy/spec2ship -g --skill spec2ship-scope
+npx skills add renalazy/spec2ship -g --skill spec2ship-ui
+npx skills add renalazy/spec2ship -g --skill spec2ship-build
+npx skills add renalazy/spec2ship -g --skill spec2ship-git
+npx skills add renalazy/spec2ship -g --skill spec2ship-ship
 ```
 
 ## How to use it
