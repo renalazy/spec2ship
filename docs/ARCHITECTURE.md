@@ -50,7 +50,7 @@ Step 0: Silent Repo Recon (Greenfield | Brownfield Feature | Brownfield Adopt | 
 * **U-01 (Structure Before Styling):** Define user goal, layout hierarchy (text wireframe), and navigation flow before choosing colors or decorations.
 * **U-02 (One Primary Action Per Screen):** Every screen or view has one unmistakable primary action and clear visual hierarchy.
 * **U-03 (Four Mandatory States):** Every interactive or data-driven view must design **loading, empty, error, and populated** states explicitly.
-* **U-04 (Responsive & Touch First):** Account for mobile layout reflow, overflow, and comfortable tap targets (`>= 44px` on touch controls) from the blueprint stage.
+* **U-04 (Responsive & Touch First — Mechanically Verified):** Verify `375px`, `768px`, and `1280px` in a real rendered browser via `skills/spec2ship-ui/scripts/check-viewport.mjs` (0px overflow, `>= 24px` hard / `>= 44px` recommended touch targets, `>= 16px` mobile inputs) plus visual screenshot review; mark `UNVERIFIED` if no browser is available — never fake `PASS`.
 * **U-05 (Consistent Design Tokens):** Lock a coherent typography scale, spacing rhythm, and limited color palette (1 primary accent, clear neutral ladder, semantic status colors).
 * **U-06 (No Generic AI Slop):** Ban unearned glassmorphism, gratuitous neon gradients, repetitive icon-in-box 3-card grids where prose/tables fit better, and fabricated testimonials/metrics.
 * **U-07 (Accessible Interactive Craft):** Enforce readable contrast (`>= 4.5:1` body text), visible keyboard focus rings, semantic HTML/ARIA, real form labels, and honest error messages.
@@ -84,4 +84,4 @@ Step 0: Silent Repo Recon (Greenfield | Brownfield Feature | Brownfield Adopt | 
 * **D-05 (Migration & Rollback Safety):** Document exact deploy steps, database migration order, and a clear rollback path for every release.
 * **D-06 (Pre-Ship Security & Perf Audit):** Check auth boundaries, CORS/CSRF/rate-limiting where relevant, bundle/asset weight, and Core Web Vitals on web apps.
 * **D-07 (Product Website Launch Readiness):** For public sites/apps, verify truthful non-slop copy, clear primary CTA, title/description/OG tags, canonical URLs, `robots`/`sitemap`, and structured data where applicable.
-* **D-08 (Binary Ship Gate Verdict):** Always end with a structured `PASS / FAIL` Ship Gate report; any failing hard item blocks `PASS` until fixed or explicitly waived by the user.
+* **D-08 (Honest Ship Gate Verdict):** Always end with a structured `PASS / FAIL / UNVERIFIED` Ship Gate report; any failing or unrun mandatory check blocks unconditional `PASS` until fixed, verified, or explicitly waived by the user.

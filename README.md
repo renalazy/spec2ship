@@ -1,24 +1,17 @@
 # spec2ship
 
-**Phase-gated product engineering for AI coding agents — from grounded spec to verified production deploy.**
+**Phase-gated product engineering for AI coding agents — from grounded spec to verified deploy.**
 
-`spec2ship` stops the four biggest ways AI-built apps break in real life:
+`spec2ship` is a practical workflow guardrail for developers who want AI coding sessions to stay organized and trustworthy across four recurring failure modes:
 
-1. **Hallucinated PRDs & drifted docs** — specs full of features you never asked for that go stale the moment coding starts.
-2. **Awkward UI & broken user flows** — decent colors painted over confusing layouts with missing empty, loading, error, and mobile states.
-3. **Chaotic git history** — 30 files dumped straight onto `main` with giant untested commits and unreviewable diffs.
-4. **"Works on localhost" deployments** — missing `.env.example` keys, failing production builds, hardcoded secrets, and zero rollback plan.
+1. **Hallucinated PRDs & drifted docs** — specs full of features you never asked for, or existing docs that contradict the actual codebase.
+2. **Missing UX states & broken mobile layouts** — screens built only for a happy desktop state that break on `375px` viewports or omit loading, empty, and error recovery.
+3. **Messy git history** — files dumped untracked onto `main` with unreviewable diffs and no verification proof.
+4. **"Works on localhost" deploys** — missing `.env.example` keys, hardcoded fallback secrets, unverified production starts, and no rollback plan.
 
-Instead of vague advice like *"write clean code"*, `spec2ship` enforces **40 numbered, testable rules (`S-01`–`D-08`)** across **7 phases** and **5 hard `PASS / FAIL` gates**.
+Instead of vague advice, `spec2ship` enforces **40 numbered rules (`S-01`–`D-08`)**, an executable rendered viewport check ([check-viewport.mjs](./skills/spec2ship-ui/scripts/check-viewport.mjs)), and honest **`PASS / FAIL / UNVERIFIED`** gates (unrun checks are never marked `PASS`).
 
----
-
-## Visual Before vs. After (Benchmark 01 — Same Prompt, Same Model)
-
-| Without `spec2ship` (Baseline) | With `spec2ship` |
-|---|---|
-| ![Without spec2ship Desktop](./benchmarks/runs/01-invoice-tracker/screenshots/without-desktop.png) | ![With spec2ship Desktop](./benchmarks/runs/01-invoice-tracker/screenshots/with-desktop.png) |
-| Duplicated Overdue + KPI strips repeating `$3,050.00` twice, cramped sidebar, `INV-0004` pushed below the fold, `0` commits/branches on `main`, `5` unrequested features. | Single calm ledger with all 4 invoices visible above the fold, `0` unrequested features, `4` feature branches merged `--no-ff`, `.env.example` + `Dockerfile` + verified `PASS` Ship Gate. |
+> **Scope note:** `spec2ship` enforces engineering discipline, UX mechanics (flows, 4 states, accessibility, rendered viewport checks), git hygiene, and deploy readiness. It does **not** dictate visual taste or replace dedicated aesthetic/motion design skills — pair it with your preferred design skills when visual craft matters.
 
 ---
 
@@ -97,7 +90,7 @@ Because state lives in real repo files (`AGENTS.md`, `SPEC.md` / `docs/specs/...
 |---|---|---|---|
 | **`spec2ship`** | All 7 phases (Master Orchestrator) | Step 0 Recon + Gate Routing | Enforces gate order & cross-session resume |
 | **`spec2ship-scope`** | Phase 1: Scope, Grounded Docs & Visual Direction | `S-01` – `S-08` | **Scope Gate** — No code until `SPEC.md` + `AGENTS.md` approved |
-| **`spec2ship-ui`** | Phases 1b & 4b: UX Structure & UI Craft | `U-01` – `U-08` | **UX Gate** — Flows, wireframes & 4 states locked before styling |
+| **`spec2ship-ui`** | Phases 1b & 4b: UX Structure, States & Viewport Check | `U-01` – `U-08` + `check-viewport.mjs` | **UX Gate** — Flows, 4 states & real rendered `375px`/`768px`/`1280px` check (`PASS` / `FAIL` / `UNVERIFIED`) |
 | **`spec2ship-build`** | Phases 3, 4 & 5: Data, Vertical Slices, TDD & Debug | `B-01` – `B-08` | **Data Gate** + **Slice Gate** — Schema first; every slice verified live |
 | **`spec2ship-git`** | Phases 2 & 6: Plan, Branches, Review & Merge | `G-01` – `G-08` | **Git Gate** — Branch-per-slice, proof before "done", clean PRs |
 | **`spec2ship-ship`** | Phases 5 & 7: Deploy Readiness & Product Launch | `D-01` – `D-08` | **Ship Gate** — Binary `PASS / FAIL` production & launch report |
@@ -130,13 +123,16 @@ We ran two controlled A/B tests (identical prompt, model, runtime, and starting 
 |---|---|---|
 | Hallucinated / unrequested features | **5** (multi-currency, notes, search, hard deletes) | **0** (6 grilling questions + `[Proposed Default]` tags) |
 | Grounded `SPEC.md` + `AGENTS.md` | None | `SPEC.md` + 44-line `AGENTS.md` (synced per slice) |
+| Rendered `375px` viewport check (`check-viewport.mjs`) | **FAIL** (`+385px` overflow, 11 small targets, `13px` input, `404` favicon) | Caught `86×15px` button + duplicate mobile date → fixed to **PASS** (`0px` overflow, all targets `>= 44px`) |
 | Skeletons, Error Retry, `44px` touch, `prefers-reduced-motion` | `0/4` | `4/4` |
 | Unsafe `innerHTML` calls in frontend JS | `8` | `0` (`58` `textContent` updates) |
 | Versioned SQL migrations + fail-fast env + CSP headers | `0/3` | `3/3` |
 | Git history | `0` commits, `0` branches (dumped untracked on `main`) | `4` feature branches merged `--no-ff`, Conventional Commits |
 | `.env.example`, `Dockerfile`, SEO/OG metadata, Ship Gate | `0/4` | `4/4` (verified `PASS`) |
 
-Full evidence & Desktop/Mobile screenshots: [benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md](./benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md)
+*(Note: Both Benchmark 01 runs used plain utilitarian HTML because the neutral test agent had no visual/aesthetic design skills loaded — `spec2ship-ui` verifies layout mechanics, states, and accessibility, not visual taste.)*
+
+Full evidence & rendered screenshots: [benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md](./benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md)
 
 ### Benchmark 02 — Brownfield Existing Repo + Doc Drift (*Team Notes v0.4 → Pin Note*)
 | Check | Without `spec2ship` | With `spec2ship` |

@@ -56,11 +56,11 @@ For public-facing websites, landing pages, or web apps (mark `N/A` for internal/
 * **Copy & Conversion:** Clear, human, truthful headline and value prop (zero AI cliché filler or fabricated metrics), unmistakable primary CTA, and logical pricing/signup flow.
 * **Technical SEO & Sharing:** Accurate `<title>`, `<meta name="description">`, Open Graph / social preview tags, canonical URL, favicon, `robots.txt`, `sitemap.xml`, and JSON-LD structured data where appropriate.
 
-### D-08 — Binary Ship Gate Verdict (`PASS` / `FAIL`)
+### D-08 — Honest Ship Gate Verdict (`PASS` / `FAIL` / `UNVERIFIED`)
 Always conclude with a structured **Ship Gate Report** (matching `spec2ship/resources/GATE-REPORT.template.md`):
-* Mark every applicable check `PASS`, `FAIL`, or `N/A` with real evidence (commands, files checked, URLs tested).
+* Mark every applicable check `PASS`, `FAIL`, `UNVERIFIED`, or `N/A` with real evidence (commands, files checked, URLs tested, screenshots inspected).
 * **Hard rule:** Even **one** unresolved `FAIL` forces the overall verdict to **`FAIL`** and blocks release until fixed — unless the user explicitly waives that specific item with a recorded reason.
-* Never claim `PASS` if production build, secrets scan, or required verification was skipped.
+* **No fake passes:** Never mark a check `PASS` if it could not actually execute (e.g., no browser for rendered viewport check, no Docker daemon to test `Dockerfile`). Mark it **`UNVERIFIED`** with the exact reason — any unresolved `UNVERIFIED` on a required check prevents an unconditional `PASS` until verified or explicitly waived by the user.
 
 ---
 

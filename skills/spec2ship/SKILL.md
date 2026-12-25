@@ -84,8 +84,10 @@ static site).
    [SPEC.template.md](./resources/SPEC.template.md).
 2. **Keep docs in lockstep:** Whenever scope, routes, env vars, or commands change
    mid-build, update `SPEC.md` and `AGENTS.md` in the same branch.
-3. **Never fake verification:** Never claim a build, test, or fix works without
-   actually running the command and inspecting real output.
+3. **Never fake verification:** Never claim a build, test, viewport layout, or
+   fix works without actually running the command/check and inspecting real output.
+   If a check cannot run in the current environment, mark it **`UNVERIFIED`** —
+   never `PASS`.
 4. **Never stall on tiny tasks:** If the user asks for a trivial one-line fix (e.g.,
    "change button label to Save"), do not force a multi-gate ceremony — make the
    change, verify it, and move on.

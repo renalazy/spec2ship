@@ -1,17 +1,26 @@
 ---
 name: spec2ship-ui
 description: >-
-  Structure-first UX blueprinting and high-craft UI engineering. Use before
-  building any frontend screen or component, when an existing UI feels awkward or
-  unpleasant despite decent colors, or when auditing layout hierarchy, user flows,
-  missing empty/loading/error/mobile states, accessibility, or motion polish.
+  Structure-first UX blueprinting, mandatory UI states, accessibility, and
+  mechanical rendered viewport verification (overflow, touch targets, mobile
+  reflow, runtime errors). Use before building any frontend screen or component,
+  or when auditing layout hierarchy, user flows, missing empty/loading/error/mobile
+  states, or broken mobile layouts. Focuses on UX mechanics and usability — pairs
+  with dedicated design/motion skills for visual aesthetics.
 ---
 
-# spec2ship-ui — Structure-First UX & UI Craft
+# spec2ship-ui — Structure-First UX & Mechanical Viewport Gate
 
-Good colors cannot rescue a confusing layout. Lock down user flows, spatial
-hierarchy, and all four UI states **before** styling, then execute with
-intentional visual hierarchy, accessibility, and restrained motion.
+Good colors cannot rescue a confusing layout or a clipped phone screen. Lock down
+user flows, spatial hierarchy, and all four UI states **before** styling, then
+mechanically verify the rendered page at mobile, tablet, and desktop widths with
+[scripts/check-viewport.mjs](./scripts/check-viewport.mjs).
+
+*Scope boundary:* This skill enforces **UX architecture, required states,
+accessibility, and layout mechanics**. It does **not** judge visual taste or
+replace dedicated aesthetic/motion skills — let visual design skills own art
+direction and typography craft while `spec2ship-ui` guarantees the UI actually
+works cleanly across viewports.
 
 *(Skip this module entirely for non-UI projects such as headless APIs or CLIs.)*
 
@@ -39,13 +48,20 @@ implement all four states for every data-driven or interactive view:
 3. **Error:** Plain-language cause + actionable recovery (retry button, field correction, or fallback) — never a silent failure or raw stack trace.
 4. **Populated:** Handles realistic content lengths (long names, 0 vs 1 vs 100 items, truncation/wrapping) cleanly.
 
-### U-04 — Responsive & Touch First
+### U-04 — Responsive & Touch First (Mechanically Verified)
 Define how layouts reflow across mobile (`375px`), tablet (`768px`), and desktop
-(`1280px+`) in the blueprint:
-* Zero unintended horizontal overflow — use `minmax(0, 1fr)` / flexible grids and verify at an actual `375px` rendered viewport (`scrollWidth <= innerWidth` or headless browser screenshot) whenever a browser is available rather than relying on CSS inspection alone.
-* Interactive touch targets at least `44x44px` on mobile.
-* Dense tables convert cleanly to responsive scroll containers or stacked mobile cards.
-* Forms never trigger iOS input zoom (use `>= 16px` input font size on mobile).
+(`1280px+`) in the blueprint, and **verify them in a real browser** using
+[scripts/check-viewport.mjs](./scripts/check-viewport.mjs):
+```bash
+node <path-to-spec2ship-ui>/scripts/check-viewport.mjs \
+  --url http://127.0.0.1:<port>/ \
+  --viewports 375x812,768x1024,1280x800
+```
+* **Zero horizontal overflow or clipped content** (`scrollWidth <= innerWidth`, flexible `minmax(0, 1fr)` grids).
+* **Touch targets:** Hard minimum `24×24px` (WCAG 2.5.8 — fails gate); recommended `44×44px` on mobile touch controls (warns if below).
+* **Mobile inputs:** `>= 16px` font size so iOS Safari does not zoom on focus.
+* **Mandatory screenshot review:** Open and inspect every screenshot saved by `check-viewport.mjs` (mechanical checks catch overflow, tiny targets, and JS errors; visual review catches duplicated fields, cramped layouts, and clipping).
+* **No fake `PASS`:** Exit `0` = `PASS`, exit `1` = `FAIL` (must fix and re-run), exit `2` = `UNVERIFIED` (e.g., no Chromium browser available). Never mark `U-04` as `PASS` from reading CSS statically.
 
 ### U-05 — Consistent Design Tokens
 Lock a disciplined visual system (or match the existing repo's design system in
@@ -84,11 +100,12 @@ Motion should clarify spatial cause-and-effect, never slow users down:
 * [ ] Primary action per screen is unmistakable
 * [ ] Loading, empty, error, populated, and mobile reflow behaviors specified
 * [ ] Design tokens (or existing brownfield design system) locked consistently
-* [ ] After implementation: contrast, keyboard focus, all 4 states, and mobile viewport verified live
+* [ ] After implementation: `scripts/check-viewport.mjs` exited `0` across `375x812`, `768x1024`, and `1280x800` **and** every saved screenshot was visually inspected (if the browser check could not run, mark `UNVERIFIED` — never `PASS`)
 
 ---
 
 ## Specialist Interoperability
-If the user's environment has specialized visual design, design-system,
-accessibility, or motion skills installed, let them guide aesthetic depth and
-animation physics while `spec2ship-ui` enforces `U-01`–`U-08` and the UX Gate.
+`spec2ship-ui` deliberately focuses on UX mechanics, states, accessibility, and
+rendered viewport checks. When dedicated aesthetic, typography, design-system, or
+motion skills are installed in the user's environment, let them lead visual craft
+and animation physics while `spec2ship-ui` enforces `U-01`–`U-08` and the UX Gate.
