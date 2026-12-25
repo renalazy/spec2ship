@@ -1,0 +1,125 @@
+# spec2ship
+
+**Phase-gated product engineering for AI coding agents — from grounded spec to verified production deploy.**
+
+`spec2ship` stops the four biggest ways AI-built apps break in real life:
+
+1. **Hallucinated PRDs & drifted docs** — specs full of features you never asked for that go stale the moment coding starts.
+2. **Awkward UI & broken user flows** — decent colors painted over confusing layouts with missing empty, loading, error, and mobile states.
+3. **Chaotic git history** — 30 files dumped straight onto `main` with giant untested commits and unreviewable diffs.
+4. **"Works on localhost" deployments** — missing `.env.example` keys, failing production builds, hardcoded secrets, and zero rollback plan.
+
+Instead of vague advice like *"write clean code"*, `spec2ship` enforces **40 numbered, testable rules (`S-01`–`D-08`)** across **7 phases** and **5 hard `PASS / FAIL` gates**.
+
+---
+
+## Install
+
+Works with Antigravity, Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Cline, and any agent supporting the open `SKILL.md` standard.
+
+```bash
+# Install the full suite globally (recommended)
+npx skills add <your-username>/spec2ship -g
+
+# Or install a single module for a specific pain point
+npx skills add <your-username>/spec2ship -g --skill spec2ship-scope
+npx skills add <your-username>/spec2ship -g --skill spec2ship-ui
+npx skills add <your-username>/spec2ship -g --skill spec2ship-build
+npx skills add <your-username>/spec2ship -g --skill spec2ship-git
+npx skills add <your-username>/spec2ship -g --skill spec2ship-ship
+```
+
+---
+
+## How to Use It (No Giant Prompts Needed)
+
+`spec2ship` runs **Step 0: Silent Repo Recon** first — it inspects your folder before asking a single question and automatically adapts to new projects, existing repos, or resumed sessions.
+
+### 1. Start a New Project (Greenfield)
+
+```text
+/spec2ship I want to build an invoice tracker for freelancers
+```
+
+The agent drives the full lifecycle one gate at a time:
+1. **Scope Gate** (`spec2ship-scope`) — Interviews and grills you, writes `SPEC.md` + `AGENTS.md` (separating *Confirmed* items from *Proposed Defaults*), and **pauses for approval before writing code**.
+2. **UX Gate** (`spec2ship-ui`) — Maps user flows, layout hierarchy (text wireframe), and empty/loading/error/mobile states before styling, and **pauses for sign-off**.
+3. **Git & Plan** (`spec2ship-git`) — Breaks the spec into small vertical slices and cuts clean feature branches (never dumping onto `main`).
+4. **Data & Build Gates** (`spec2ship-build` + `spec2ship-ui`) — Locks schema/migrations/API contracts first, then builds slice by slice with tests, UI craft, and live runtime checks.
+5. **Git Gate** (`spec2ship-git`) — Runs real lint/typecheck/test/build verification, reviews diffs against `SPEC.md`, and prepares clean Conventional Commits & PRs.
+6. **Ship Gate** (`spec2ship-ship`) — Verifies `.env.example`, secrets hygiene, production build, security/perf/a11y, rollback notes, and product launch metadata → outputs a binary **`PASS / FAIL` Ship Gate report**.
+
+### 2. Work on an Existing Project (Brownfield)
+
+`spec2ship` detects existing code, reads your real stack, git history, and conventions, and **never overwrites your architecture**.
+
+* **Add a feature safely:**
+  ```text
+  /spec2ship add team invitations and role permissions
+  ```
+  Runs a feature-scoped interview (`docs/specs/YYYY-MM-DD-team-invitations.md`), maps only new/changed UI states, cuts `feat/team-invitations`, runs migrations & tests, and performs a delta Ship Gate.
+
+* **Adopt `spec2ship` into an existing repo:**
+  ```text
+  /spec2ship adopt this repo
+  ```
+  Audits the real codebase, writes a grounded `AGENTS.md` from actual files/scripts, and flags existing drift (stale PRDs, missing `.env.example`, uncommitted work on `main`).
+
+* **Target a single pain point directly:**
+  * `/spec2ship-scope` — Re-sync drifted `SPEC.md` / `PRD.md` / `AGENTS.md` back to actual code.
+  * `/spec2ship-ui` — Audit an awkward screen's structure, flow, states, and UI craft.
+  * `/spec2ship-build` — Design schema/contracts first, debug a bug systematically, or verify a live build.
+  * `/spec2ship-git` — Untangle messy branches, split large diffs into atomic commits, or prep a PR.
+  * `/spec2ship-ship` — Run the binary `PASS / FAIL` deploy & launch gate before pushing to prod.
+
+### 3. Resume Across Sessions (New or Existing)
+
+Because state lives in real repo files (`AGENTS.md`, `SPEC.md` / `docs/specs/...`, and `git` history) instead of chat memory, open a fresh session anytime and run:
+
+```text
+/spec2ship continue
+```
+
+---
+
+## Modular Suite Overview
+
+| Skill | Phases Covered | Rule IDs | Hard Gate |
+|---|---|---|---|
+| **`spec2ship`** | All 7 phases (Master Orchestrator) | Step 0 Recon + Gate Routing | Enforces gate order & cross-session resume |
+| **`spec2ship-scope`** | Phase 1: Scope, Grounded Docs & Visual Direction | `S-01` – `S-08` | **Scope Gate** — No code until `SPEC.md` + `AGENTS.md` approved |
+| **`spec2ship-ui`** | Phases 1b & 4b: UX Structure & UI Craft | `U-01` – `U-08` | **UX Gate** — Flows, wireframes & 4 states locked before styling |
+| **`spec2ship-build`** | Phases 3, 4 & 5: Data, Vertical Slices, TDD & Debug | `B-01` – `B-08` | **Data Gate** + **Slice Gate** — Schema first; every slice verified live |
+| **`spec2ship-git`** | Phases 2 & 6: Plan, Branches, Review & Merge | `G-01` – `G-08` | **Git Gate** — Branch-per-slice, proof before "done", clean PRs |
+| **`spec2ship-ship`** | Phases 5 & 7: Deploy Readiness & Product Launch | `D-01` – `D-08` | **Ship Gate** — Binary `PASS / FAIL` production & launch report |
+
+See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for the complete 40-rule reference.
+
+---
+
+## Standalone First, Plays Well With Specialists
+
+`spec2ship` is **100% standalone** — every rule, template, and gate works with zero other skills installed.
+
+If your environment also has domain-specialist skills installed (framework performance, database tuning, motion craft, Playwright E2E, SEO, GitHub CLI, live docs), `spec2ship` automatically lets those specialists handle deep domain details while enforcing the phase gates.
+
+### Inspiration & Recommended Companion Ecosystem
+* [obra/superpowers](https://github.com/obra/superpowers) — Disciplined brainstorming, planning, TDD, and verification workflows
+* [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) — Numbered rulebooks and binary `PASS / FAIL` delivery gates
+* [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) & [vercel/next.js](https://github.com/vercel/next.js) — React/Next.js performance and Web Interface Guidelines
+* [supabase/agent-skills](https://github.com/supabase/agent-skills) — PostgreSQL schema, indexing, and query best practices
+* [emilkowalski/skills](https://github.com/emilkowalski/skills) — UI polish, motion, and mobile-native craft
+
+---
+
+## Before vs. After Benchmark
+
+We evaluate `spec2ship` with controlled A/B runs (same prompt, same model, **without `spec2ship`** vs. **with `spec2ship`**) across doc grounding, UX structure, git hygiene, and deploy readiness.
+
+See [benchmarks/README.md](./benchmarks/README.md) for the reproducible test protocol and scoring rubric. *(Benchmark results & real diffs coming next!)*
+
+---
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
