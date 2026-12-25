@@ -13,6 +13,15 @@ Instead of vague advice like *"write clean code"*, `spec2ship` enforces **40 num
 
 ---
 
+## Visual Before vs. After (Benchmark 01 — Same Prompt, Same Model)
+
+| Without `spec2ship` (Baseline) | With `spec2ship` |
+|---|---|
+| ![Without spec2ship Desktop](./benchmarks/runs/01-invoice-tracker/screenshots/without-desktop.png) | ![With spec2ship Desktop](./benchmarks/runs/01-invoice-tracker/screenshots/with-desktop.png) |
+| Duplicated Overdue + KPI strips repeating `$3,050.00` twice, cramped sidebar, `INV-0004` pushed below the fold, `0` commits/branches on `main`, `5` unrequested features. | Single calm ledger with all 4 invoices visible above the fold, `0` unrequested features, `4` feature branches merged `--no-ff`, `.env.example` + `Dockerfile` + verified `PASS` Ship Gate. |
+
+---
+
 ## Install
 
 Works with Antigravity, Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Cline, and any agent supporting the open `SKILL.md` standard.
@@ -112,21 +121,34 @@ If your environment also has domain-specialist skills installed (framework perfo
 
 ---
 
-## Before vs. After Benchmark (Real Run)
+## Before vs. After Benchmarks (Greenfield + Brownfield)
 
-We ran a controlled A/B test on the exact same prompt (*Freelancer Invoice Tracker*, zero-dependency Node.js v26, identical model and empty git repo) — **Without `spec2ship`** vs. **With `spec2ship`**.
+We ran two controlled A/B tests (identical prompt, model, runtime, and starting git repo) — **Without `spec2ship`** vs. **With `spec2ship`**.
 
+### Benchmark 01 — Greenfield App (*Freelancer Invoice Tracker*)
 | Check | Without `spec2ship` | With `spec2ship` |
 |---|---|---|
 | Hallucinated / unrequested features | **5** (multi-currency, notes, search, hard deletes) | **0** (6 grilling questions + `[Proposed Default]` tags) |
 | Grounded `SPEC.md` + `AGENTS.md` | None | `SPEC.md` + 44-line `AGENTS.md` (synced per slice) |
-| Loading skeletons, Error Retry, `44px` touch, `prefers-reduced-motion` | None (`0/4`) | All present (`4/4`) |
+| Skeletons, Error Retry, `44px` touch, `prefers-reduced-motion` | `0/4` | `4/4` |
 | Unsafe `innerHTML` calls in frontend JS | `8` | `0` (`58` `textContent` updates) |
-| Versioned SQL migrations + fail-fast env validation + CSP headers | None (`0/3`) | All present (`3/3`) |
+| Versioned SQL migrations + fail-fast env + CSP headers | `0/3` | `3/3` |
 | Git history | `0` commits, `0` branches (dumped untracked on `main`) | `4` feature branches merged `--no-ff`, Conventional Commits |
-| `.env.example`, `Dockerfile`, SEO/OG metadata, `PASS / FAIL` Ship Gate | None (`0/4`) | All present (`4/4`, verified `PASS`) |
+| `.env.example`, `Dockerfile`, SEO/OG metadata, Ship Gate | `0/4` | `4/4` (verified `PASS`) |
 
-Read the full side-by-side evidence, exact git graphs, and honest trade-offs in [benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md](./benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md) (and see [benchmarks/README.md](./benchmarks/README.md) for the test protocol).
+Full evidence & Desktop/Mobile screenshots: [benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md](./benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md)
+
+### Benchmark 02 — Brownfield Existing Repo + Doc Drift (*Team Notes v0.4 → Pin Note*)
+| Check | Without `spec2ship` | With `spec2ship` |
+|---|---|---|
+| Brownfield Drift Audit before editing `PRD.md` | Unilaterally deleted 4 claims without asking | Full **S-08 Drift Report** catching all 6 false claims + 5 undocumented features + XSS + secret, confirmed before editing |
+| API surface discipline | Invented 3 overlapping pin endpoints + `npm run dev` + `0.5.0` bump | 1 confirmed `PATCH /api/notes/:id/pin` endpoint, zero sprawl |
+| Composite DB index + `CHECK` constraint + security headers | `0/3` | `3/3` |
+| UI states (`skeleton`, `retry`, `44px`, `:focus-visible`, `reduced-motion`) | `0/5` | `5/5` |
+| In-process test suite in strict offline sandbox | Failed (`EPERM connect 127.0.0.1`) | Passed (`9/9` in `85ms`) |
+| Git history | `0` commits, `0` branches (`9` dirty files on `main`) | `3` atomic Conventional Commits on `feat/pin-note-and-deploy-hygiene` (`main` untouched) |
+
+Full evidence & git graphs: [benchmarks/runs/02-brownfield-drift/DIFF-REPORT.md](./benchmarks/runs/02-brownfield-drift/DIFF-REPORT.md) (see [benchmarks/README.md](./benchmarks/README.md) for the test protocol).
 
 ---
 

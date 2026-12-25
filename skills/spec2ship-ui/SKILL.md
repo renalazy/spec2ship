@@ -42,7 +42,7 @@ implement all four states for every data-driven or interactive view:
 ### U-04 — Responsive & Touch First
 Define how layouts reflow across mobile (`375px`), tablet (`768px`), and desktop
 (`1280px+`) in the blueprint:
-* Zero unintended horizontal overflow.
+* Zero unintended horizontal overflow — use `minmax(0, 1fr)` / flexible grids and verify at an actual `375px` rendered viewport (`scrollWidth <= innerWidth` or headless browser screenshot) whenever a browser is available rather than relying on CSS inspection alone.
 * Interactive touch targets at least `44x44px` on mobile.
 * Dense tables convert cleanly to responsive scroll containers or stacked mobile cards.
 * Forms never trigger iOS input zoom (use `>= 16px` input font size on mobile).

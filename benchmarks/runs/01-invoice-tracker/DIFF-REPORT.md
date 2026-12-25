@@ -5,6 +5,24 @@
 
 ---
 
+## Visual Proof (Seeded With Identical Data: 3 Clients, 4 Invoices)
+
+### Desktop (`1280×900`)
+
+| Without `spec2ship` (Baseline) | With `spec2ship` |
+|---|---|
+| ![Without spec2ship Desktop](./screenshots/without-desktop.png) | ![With spec2ship Desktop](./screenshots/with-desktop.png) |
+| Duplicated Overdue panel + 4-card KPI strip repeating `$3,050.00` twice, cramped two-column sidebar with nested cards, `INV-0004` pushed below the fold. | Single calm financial ledger, zero duplicated metrics, clear blue primary CTA (`+ New Invoice`), crimson overdue rail, all 4 invoices cleanly visible above the fold. |
+
+### Mobile (`375×812`)
+
+| Without `spec2ship` (Baseline) | With `spec2ship` |
+|---|---|
+| ![Without spec2ship Mobile](./screenshots/without-mobile.png) | ![With spec2ship Mobile](./screenshots/with-mobile.png) |
+| Overdue banner `$3,050.00` and `Mark Paid` buttons clip off the right edge; ledger table pushed far down below 4 stacked KPI cards. | Clean stacked invoice card with full-width `44px` `Mark Paid` touch target — **honest catch:** inspecting this real `375px` screenshot caught minor right-edge overflow in the top summary/header because Run B checked CSS statically instead of rendering at `375px`. We immediately upgraded `U-04` to require real rendered `375px` overflow verification. |
+
+---
+
 ## Side-by-Side Scorecard
 
 | Dimension | Without `spec2ship` (Baseline) | With `spec2ship` |
