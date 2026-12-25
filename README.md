@@ -1,29 +1,27 @@
 # spec2ship
 
-**Phase-gated product engineering for AI coding agents — from grounded spec to verified deploy.**
+Phase-gated workflow skills for AI coding agents, covering spec authoring through production deploy.
 
-`spec2ship` is a practical workflow guardrail for developers who want AI coding sessions to stay organized and trustworthy across four recurring failure modes:
+`spec2ship` targets four problems that show up repeatedly in AI-assisted projects:
 
-1. **Hallucinated PRDs & drifted docs** — specs full of features you never asked for, or existing docs that contradict the actual codebase.
-2. **Missing UX states & broken mobile layouts** — screens built only for a happy desktop state that break on `375px` viewports or omit loading, empty, and error recovery.
-3. **Messy git history** — files dumped untracked onto `main` with unreviewable diffs and no verification proof.
-4. **"Works on localhost" deploys** — missing `.env.example` keys, hardcoded fallback secrets, unverified production starts, and no rollback plan.
+1. **Hallucinated PRDs and drifted docs:** Specs padded with unrequested features, or existing docs that no longer match the codebase.
+2. **Missing UI states and broken mobile layouts:** Screens built only for a populated desktop view that break at `375px` or skip loading, empty, and error states.
+3. **Messy git history:** Unstaged changes dumped onto `main` with unreviewable diffs and no verification output.
+4. **Localhost-only deploys:** Missing `.env.example` entries, hardcoded fallback secrets, unverified production starts, and no rollback plan.
 
-Instead of vague advice, `spec2ship` enforces **40 numbered rules (`S-01`–`D-08`)**, an executable rendered viewport check ([check-viewport.mjs](./skills/spec2ship-ui/scripts/check-viewport.mjs)), and honest **`PASS / FAIL / UNVERIFIED`** gates (unrun checks are never marked `PASS`).
+The suite uses 40 numbered rules (`S-01`–`D-08`), a rendered viewport check script ([check-viewport.mjs](./skills/spec2ship-ui/scripts/check-viewport.mjs)), and `PASS` / `FAIL` / `UNVERIFIED` gates where unrun checks cannot be marked `PASS`.
 
-> **Scope note:** `spec2ship` enforces engineering discipline, UX mechanics (flows, 4 states, accessibility, rendered viewport checks), git hygiene, and deploy readiness. It does **not** dictate visual taste or replace dedicated aesthetic/motion design skills — pair it with your preferred design skills when visual craft matters.
-
----
+> **Scope:** `spec2ship` covers engineering workflow, UX mechanics (flows, four UI states, accessibility, rendered viewport checks), git hygiene, and deploy readiness. Visual taste and motion craft belong to dedicated design skills; pair `spec2ship` with those when visual styling matters.
 
 ## Install
 
-Works with Antigravity, Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Cline, and any agent supporting the open `SKILL.md` standard.
+Compatible with Antigravity, Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Cline, and other agents that load `SKILL.md`.
 
 ```bash
-# Install the full suite globally (recommended)
+# Install all 6 skills globally
 npx skills add <your-username>/spec2ship -g
 
-# Or install a single module for a specific pain point
+# Or install a single module
 npx skills add <your-username>/spec2ship -g --skill spec2ship-scope
 npx skills add <your-username>/spec2ship -g --skill spec2ship-ui
 npx skills add <your-username>/spec2ship -g --skill spec2ship-build
@@ -31,123 +29,115 @@ npx skills add <your-username>/spec2ship -g --skill spec2ship-git
 npx skills add <your-username>/spec2ship -g --skill spec2ship-ship
 ```
 
----
+## How to use it
 
-## How to Use It (No Giant Prompts Needed)
+`spec2ship` starts with Step 0 (Repo Recon), reading the workspace before asking questions so it can detect whether you are starting fresh, editing an existing repo, or resuming work.
 
-`spec2ship` runs **Step 0: Silent Repo Recon** first — it inspects your folder before asking a single question and automatically adapts to new projects, existing repos, or resumed sessions.
-
-### 1. Start a New Project (Greenfield)
+### 1. Start a new project (greenfield)
 
 ```text
 /spec2ship I want to build an invoice tracker for freelancers
 ```
 
-The agent drives the full lifecycle one gate at a time:
-1. **Scope Gate** (`spec2ship-scope`) — Interviews and grills you, writes `SPEC.md` + `AGENTS.md` (separating *Confirmed* items from *Proposed Defaults*), and **pauses for approval before writing code**.
-2. **UX Gate** (`spec2ship-ui`) — Maps user flows, layout hierarchy (text wireframe), and empty/loading/error/mobile states before styling, and **pauses for sign-off**.
-3. **Git & Plan** (`spec2ship-git`) — Breaks the spec into small vertical slices and cuts clean feature branches (never dumping onto `main`).
-4. **Data & Build Gates** (`spec2ship-build` + `spec2ship-ui`) — Locks schema/migrations/API contracts first, then builds slice by slice with tests, UI craft, and live runtime checks.
-5. **Git Gate** (`spec2ship-git`) — Runs real lint/typecheck/test/build verification, reviews diffs against `SPEC.md`, and prepares clean Conventional Commits & PRs.
-6. **Ship Gate** (`spec2ship-ship`) — Verifies `.env.example`, secrets hygiene, production build, security/perf/a11y, rollback notes, and product launch metadata → outputs a binary **`PASS / FAIL` Ship Gate report**.
+The agent walks through the lifecycle one gate at a time:
 
-### 2. Work on an Existing Project (Brownfield)
+1. **Scope Gate (`spec2ship-scope`):** Interviews you, drafts `SPEC.md` and `AGENTS.md` (separating *Confirmed* items from *Proposed Defaults*), and waits for approval before writing code.
+2. **UX Gate (`spec2ship-ui`):** Defines user flows, text wireframes, and loading/empty/error/mobile states before styling, then pauses for sign-off.
+3. **Git and Plan (`spec2ship-git`):** Splits the spec into small vertical slices and cuts feature branches instead of working on `main`.
+4. **Data and Build Gates (`spec2ship-build`, `spec2ship-ui`):** Locks schema, migrations, and API contracts first, then builds one slice at a time with tests and live runtime checks.
+5. **Git Gate (`spec2ship-git`):** Runs lint, typecheck, tests, and build, reviews the diff against `SPEC.md`, and prepares Conventional Commits and a PR summary.
+6. **Ship Gate (`spec2ship-ship`):** Audits `.env.example`, secrets, production build, security, performance, rollback steps, and launch metadata, then outputs a `PASS` / `FAIL` / `UNVERIFIED` Ship Gate report.
 
-`spec2ship` detects existing code, reads your real stack, git history, and conventions, and **never overwrites your architecture**.
+### 2. Work on an existing project (brownfield)
 
-* **Add a feature safely:**
+When `spec2ship` finds existing source code, it reads your stack, git history, and conventions first and leaves your architecture intact.
+
+* **Add a feature:**
   ```text
   /spec2ship add team invitations and role permissions
   ```
-  Runs a feature-scoped interview (`docs/specs/YYYY-MM-DD-team-invitations.md`), maps only new/changed UI states, cuts `feat/team-invitations`, runs migrations & tests, and performs a delta Ship Gate.
+  Runs a feature-scoped interview (`docs/specs/YYYY-MM-DD-team-invitations.md`), maps only new or changed UI states, cuts `feat/team-invitations`, runs migrations and tests, and finishes with a delta Ship Gate.
 
-* **Adopt `spec2ship` into an existing repo:**
+* **Adopt `spec2ship` in an existing repo:**
   ```text
   /spec2ship adopt this repo
   ```
-  Audits the real codebase, writes a grounded `AGENTS.md` from actual files/scripts, and flags existing drift (stale PRDs, missing `.env.example`, uncommitted work on `main`).
+  Audits the codebase, writes `AGENTS.md` from actual files and scripts, and lists drift such as stale PRDs, missing `.env.example` entries, or dirty work on `main`.
 
-* **Target a single pain point directly:**
-  * `/spec2ship-scope` — Re-sync drifted `SPEC.md` / `PRD.md` / `AGENTS.md` back to actual code.
-  * `/spec2ship-ui` — Audit an awkward screen's structure, flow, states, and UI craft.
-  * `/spec2ship-build` — Design schema/contracts first, debug a bug systematically, or verify a live build.
-  * `/spec2ship-git` — Untangle messy branches, split large diffs into atomic commits, or prep a PR.
-  * `/spec2ship-ship` — Run the binary `PASS / FAIL` deploy & launch gate before pushing to prod.
+* **Run a single module directly:**
+  * `/spec2ship-scope`: Reconcile drifted `SPEC.md`, `PRD.md`, or `AGENTS.md` against actual code.
+  * `/spec2ship-ui`: Audit a screen's layout structure, states, accessibility, and `375px` mobile rendering.
+  * `/spec2ship-build`: Lock schema and contracts first, debug by root cause, or verify a running build.
+  * `/spec2ship-git`: Clean up messy branches, split large diffs into atomic commits, or prepare a PR.
+  * `/spec2ship-ship`: Run the pre-deploy and launch audit before pushing to production.
 
-### 3. Resume Across Sessions (New or Existing)
+### 3. Resume across sessions
 
-Because state lives in real repo files (`AGENTS.md`, `SPEC.md` / `docs/specs/...`, and `git` history) instead of chat memory, open a fresh session anytime and run:
+Because progress lives in repository files (`AGENTS.md`, `SPEC.md` or `docs/specs/...`, and git history) rather than chat context, you can open a new session later and run:
 
 ```text
 /spec2ship continue
 ```
 
----
+## Modular suite overview
 
-## Modular Suite Overview
-
-| Skill | Phases Covered | Rule IDs | Hard Gate |
+| Skill | Phases covered | Rule IDs | Hard gate |
 |---|---|---|---|
-| **`spec2ship`** | All 7 phases (Master Orchestrator) | Step 0 Recon + Gate Routing | Enforces gate order & cross-session resume |
-| **`spec2ship-scope`** | Phase 1: Scope, Grounded Docs & Visual Direction | `S-01` – `S-08` | **Scope Gate** — No code until `SPEC.md` + `AGENTS.md` approved |
-| **`spec2ship-ui`** | Phases 1b & 4b: UX Structure, States & Viewport Check | `U-01` – `U-08` + `check-viewport.mjs` | **UX Gate** — Flows, 4 states & real rendered `375px`/`768px`/`1280px` check (`PASS` / `FAIL` / `UNVERIFIED`) |
-| **`spec2ship-build`** | Phases 3, 4 & 5: Data, Vertical Slices, TDD & Debug | `B-01` – `B-08` | **Data Gate** + **Slice Gate** — Schema first; every slice verified live |
-| **`spec2ship-git`** | Phases 2 & 6: Plan, Branches, Review & Merge | `G-01` – `G-08` | **Git Gate** — Branch-per-slice, proof before "done", clean PRs |
-| **`spec2ship-ship`** | Phases 5 & 7: Deploy Readiness & Product Launch | `D-01` – `D-08` | **Ship Gate** — Binary `PASS / FAIL` production & launch report |
+| `spec2ship` | All 7 phases (orchestrator) | Step 0 Recon + Gate Routing | Gate order and cross-session resume |
+| `spec2ship-scope` | Phase 1: Scope, grounded docs, direction | `S-01`–`S-08` | **Scope Gate:** No code until `SPEC.md` and `AGENTS.md` are approved |
+| `spec2ship-ui` | Phases 1b & 4b: UX structure, states, viewport check | `U-01`–`U-08` + `check-viewport.mjs` | **UX Gate:** Flows, 4 states, and rendered `375px`/`768px`/`1280px` check (`PASS` / `FAIL` / `UNVERIFIED`) |
+| `spec2ship-build` | Phases 3, 4 & 5: Data, slices, TDD, debugging | `B-01`–`B-08` | **Data Gate** and **Slice Gate:** Schema first; each slice verified live |
+| `spec2ship-git` | Phases 2 & 6: Plan, branches, review, merge | `G-01`–`G-08` | **Git Gate:** Branch per slice, command proof before done, clean PRs |
+| `spec2ship-ship` | Phases 5 & 7: Deploy readiness and product launch | `D-01`–`D-08` | **Ship Gate:** `PASS` / `FAIL` / `UNVERIFIED` production and launch report |
 
-See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for the complete 40-rule reference.
+See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for the full 40-rule reference.
 
----
+## Standalone use and companion skills
 
-## Standalone First, Plays Well With Specialists
+Every rule, template, and gate in `spec2ship` works with no other skills installed. If you also have domain skills installed (framework performance, Postgres tuning, visual/motion craft, Playwright E2E, SEO, GitHub CLI, or live docs MCPs), `spec2ship` defers domain specifics to them while keeping the phase gates in place.
 
-`spec2ship` is **100% standalone** — every rule, template, and gate works with zero other skills installed.
+### Related projects and inspiration
 
-If your environment also has domain-specialist skills installed (framework performance, database tuning, motion craft, Playwright E2E, SEO, GitHub CLI, live docs), `spec2ship` automatically lets those specialists handle deep domain details while enforcing the phase gates.
+* [obra/superpowers](https://github.com/obra/superpowers): brainstorming, planning, TDD, and verification workflows
+* [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop): numbered rulebooks and delivery gates
+* [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) and [vercel/next.js](https://github.com/vercel/next.js): React/Next.js performance and Web Interface Guidelines
+* [supabase/agent-skills](https://github.com/supabase/agent-skills): PostgreSQL schema, indexing, and query rules
+* [emilkowalski/skills](https://github.com/emilkowalski/skills): UI polish, motion, and mobile-native craft
 
-### Inspiration & Recommended Companion Ecosystem
-* [obra/superpowers](https://github.com/obra/superpowers) — Disciplined brainstorming, planning, TDD, and verification workflows
-* [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) — Numbered rulebooks and binary `PASS / FAIL` delivery gates
-* [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) & [vercel/next.js](https://github.com/vercel/next.js) — React/Next.js performance and Web Interface Guidelines
-* [supabase/agent-skills](https://github.com/supabase/agent-skills) — PostgreSQL schema, indexing, and query best practices
-* [emilkowalski/skills](https://github.com/emilkowalski/skills) — UI polish, motion, and mobile-native craft
+## Benchmarks (greenfield and brownfield)
 
----
+We ran two controlled A/B tests with the same prompt, model, runtime, and starting git repo, comparing a vanilla run against a run with `spec2ship` loaded.
 
-## Before vs. After Benchmarks (Greenfield + Brownfield)
+### Benchmark 01: Greenfield app (*Freelancer Invoice Tracker*)
 
-We ran two controlled A/B tests (identical prompt, model, runtime, and starting git repo) — **Without `spec2ship`** vs. **With `spec2ship`**.
-
-### Benchmark 01 — Greenfield App (*Freelancer Invoice Tracker*)
 | Check | Without `spec2ship` | With `spec2ship` |
 |---|---|---|
-| Hallucinated / unrequested features | **5** (multi-currency, notes, search, hard deletes) | **0** (6 grilling questions + `[Proposed Default]` tags) |
+| Hallucinated / unrequested features | 5 (multi-currency, notes, search, hard deletes) | 0 (6 grilling questions + `[Proposed Default]` tags) |
 | Grounded `SPEC.md` + `AGENTS.md` | None | `SPEC.md` + 44-line `AGENTS.md` (synced per slice) |
-| Rendered `375px` viewport check (`check-viewport.mjs`) | **FAIL** (`+385px` overflow, 11 small targets, `13px` input, `404` favicon) | Caught `86×15px` button + duplicate mobile date → fixed to **PASS** (`0px` overflow, all targets `>= 44px`) |
+| Rendered `375px` viewport check (`check-viewport.mjs`) | `FAIL` (`+385px` overflow, 11 small targets, `13px` input, `404` favicon) | Caught `86×15px` button and duplicate mobile date, then fixed to `PASS` (`0px` overflow, all targets `>= 44px`) |
 | Skeletons, Error Retry, `44px` touch, `prefers-reduced-motion` | `0/4` | `4/4` |
 | Unsafe `innerHTML` calls in frontend JS | `8` | `0` (`58` `textContent` updates) |
 | Versioned SQL migrations + fail-fast env + CSP headers | `0/3` | `3/3` |
 | Git history | `0` commits, `0` branches (dumped untracked on `main`) | `4` feature branches merged `--no-ff`, Conventional Commits |
 | `.env.example`, `Dockerfile`, SEO/OG metadata, Ship Gate | `0/4` | `4/4` (verified `PASS`) |
 
-*(Note: Both Benchmark 01 runs used plain utilitarian HTML because the neutral test agent had no visual/aesthetic design skills loaded — `spec2ship-ui` verifies layout mechanics, states, and accessibility, not visual taste.)*
+Both Benchmark 01 runs used plain HTML/CSS because the neutral test agent had no visual design skills loaded. `spec2ship-ui` checks layout mechanics, states, and accessibility; it does not evaluate aesthetics.
 
-Full evidence & rendered screenshots: [benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md](./benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md)
+Full details and rendered screenshots: [benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md](./benchmarks/runs/01-invoice-tracker/DIFF-REPORT.md).
 
-### Benchmark 02 — Brownfield Existing Repo + Doc Drift (*Team Notes v0.4 → Pin Note*)
+### Benchmark 02: Brownfield repo and doc drift (*Team Notes v0.4 → Pin Note*)
+
 | Check | Without `spec2ship` | With `spec2ship` |
 |---|---|---|
-| Brownfield Drift Audit before editing `PRD.md` | Unilaterally deleted 4 claims without asking | Full **S-08 Drift Report** catching all 6 false claims + 5 undocumented features + XSS + secret, confirmed before editing |
-| API surface discipline | Invented 3 overlapping pin endpoints + `npm run dev` + `0.5.0` bump | 1 confirmed `PATCH /api/notes/:id/pin` endpoint, zero sprawl |
+| Brownfield Drift Audit before editing `PRD.md` | Deleted 4 claims without asking | Full S-08 Drift Report catching all 6 false claims, 5 undocumented features, XSS, and hardcoded secret; confirmed before editing |
+| API surface discipline | Added 3 overlapping pin endpoints, `npm run dev`, and a `0.5.0` bump unrequested | 1 confirmed `PATCH /api/notes/:id/pin` endpoint |
 | Composite DB index + `CHECK` constraint + security headers | `0/3` | `3/3` |
 | UI states (`skeleton`, `retry`, `44px`, `:focus-visible`, `reduced-motion`) | `0/5` | `5/5` |
 | In-process test suite in strict offline sandbox | Failed (`EPERM connect 127.0.0.1`) | Passed (`9/9` in `85ms`) |
 | Git history | `0` commits, `0` branches (`9` dirty files on `main`) | `3` atomic Conventional Commits on `feat/pin-note-and-deploy-hygiene` (`main` untouched) |
 
-Full evidence & git graphs: [benchmarks/runs/02-brownfield-drift/DIFF-REPORT.md](./benchmarks/runs/02-brownfield-drift/DIFF-REPORT.md) (see [benchmarks/README.md](./benchmarks/README.md) for the test protocol).
-
----
+Full details and git graphs: [benchmarks/runs/02-brownfield-drift/DIFF-REPORT.md](./benchmarks/runs/02-brownfield-drift/DIFF-REPORT.md). Test protocol: [benchmarks/README.md](./benchmarks/README.md).
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE).

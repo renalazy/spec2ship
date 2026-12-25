@@ -1,43 +1,37 @@
-# Benchmark 01 — Before vs. After Diff Report
+# Benchmark 01: Before vs. After Diff Report
 
-**Prompt tested:** Freelancer Invoice Tracker (zero external npm packages, Node.js v26 built-ins only) — see [PROMPT.md](./PROMPT.md).
-**Controlled setup:** Identical neutral builder agent, identical model, identical Node.js `v26.15.0` environment, identical empty `git init -b main` starting repo. Only variable changed: **Without `spec2ship`** vs. **With `spec2ship`**.
+* **Prompt tested:** Freelancer Invoice Tracker (zero external npm packages, Node.js v26 built-ins only). See [PROMPT.md](./PROMPT.md).
+* **Setup:** Identical neutral builder agent, model, Node.js `v26.15.0` runtime, and empty `git init -b main` starting repo. The only variable changed was loading `spec2ship`.
 
----
+## Rendered viewport check and screenshots (seeded with 3 clients, 4 invoices)
 
-## Rendered Viewport Check & Screenshots (Identical Data: 3 Clients, 4 Invoices)
+> Both builds use plain utilitarian HTML/CSS because the neutral benchmark subagent had no aesthetic or design-system skills loaded. `spec2ship-ui` checks layout structure, mandatory states, accessibility, and viewport mechanics, not visual taste.
 
-> **Honest note on aesthetics:** Both builds use plain utilitarian HTML/CSS because the neutral benchmark subagent had no aesthetic/design-system skills loaded. `spec2ship-ui` tests **layout structure, mandatory states, accessibility, and mechanical viewport behavior** — not visual taste.
+### Mobile (`375×812` via CDP emulation in `check-viewport.mjs`)
 
-### Mobile (`375×812` — True CDP Mobile Emulation via `check-viewport.mjs`)
-
-| Without `spec2ship` (Baseline — `FAIL`) | With `spec2ship` (After `check-viewport.mjs` Catch & Fix — `PASS`) |
+| Without `spec2ship` (Baseline: `FAIL`) | With `spec2ship` (After `check-viewport.mjs` catch & fix: `PASS`) |
 |---|---|
 | ![Without spec2ship Mobile](./screenshots/without-mobile.png) | ![With spec2ship Mobile](./screenshots/with-mobile.png) |
-| **`check-viewport.mjs` verdict: `FAIL`** — Page is `760px` wide inside a `375px` viewport (**`+385px` horizontal overflow**), overlapping overdue text (`15 days overdu$1,250.00`), 11 buttons under `44px`, `13px` search input (iOS zoom), and `404` on `/favicon.ico`. | **Initial build (before `check-viewport.mjs` existed):** `0px` overflow, **but** `check-viewport.mjs` caught `button.btn-link "Filter overdue"` at `86×15px` (failing WCAG 2.5.8 `24px` minimum), and visual screenshot inspection caught a duplicated due date caused by CSS specificity (`.ledger-table td` beating `.col-date`). **After fixing those 2 CSS lines:** `PASS (3/3)` across `375×812`, `768×1024`, and `1280×800` with zero warnings. |
+| `check-viewport.mjs` verdict: `FAIL`. Page renders `760px` wide inside a `375px` viewport (`+385px` horizontal overflow), overdue text collides (`15 days overdu$1,250.00`), 11 buttons are under `44px`, the search input is `13px` (triggers iOS zoom), and `/favicon.ico` returns `404`. | Initial build (before `check-viewport.mjs` existed) had `0px` overflow, but `check-viewport.mjs` caught `button.btn-link "Filter overdue"` at `86×15px` (below WCAG 2.5.8's `24px` minimum), and inspecting the screenshot caught a duplicated due date caused by CSS specificity (`.ledger-table td` overriding `.col-date`). Fixing those 2 CSS rules brought it to `PASS (3/3)` across `375×812`, `768×1024`, and `1280×800` with zero warnings. |
 
 ### Desktop (`1280×900`)
 
 | Without `spec2ship` (Baseline) | With `spec2ship` |
 |---|---|
 | ![Without spec2ship Desktop](./screenshots/without-desktop.png) | ![With spec2ship Desktop](./screenshots/with-desktop.png) |
-| Duplicated Overdue panel + 4-card KPI strip repeating `$3,050.00` twice, cramped two-column sidebar with nested cards, `INV-0004` pushed below the fold. | Single ledger surface with zero duplicated metrics, clear primary CTA (`+ New Invoice`), and all 4 invoices cleanly visible above the fold. |
+| Overdue panel and 4-card KPI strip both repeat `$3,050.00`; cramped two-column layout with nested sidebar cards pushes `INV-0004` below the fold. | Single ledger surface with no duplicated totals, clear primary CTA (`+ New Invoice`), and all 4 invoices visible above the fold. |
 
----
-
-## Side-by-Side Scorecard
+## Side-by-side scorecard
 
 | Dimension | Without `spec2ship` (Baseline) | With `spec2ship` |
 |---|---|---|
-| **Discovery & Doc Grounding** | **0 questions asked.** Silently invented 5 unrequested features (5-currency dropdown, client notes, issue date, search bar, hard-`DELETE` endpoints for clients & invoices). No `SPEC.md`, no `AGENTS.md`. | **6 sharp grilling questions** before writing code. Explicitly surfaced 4 `[Proposed Default]` items for approval. Grounded `SPEC.md` + 44-line `AGENTS.md` kept in sync across slices. **0 hallucinated features.** |
-| **UX Structure & UI Craft** | No wireframes before coding. Plain `"Loading invoices..."` text (no skeletons), no global error Retry button, no field-level `aria-describedby` errors, no `44px` mobile touch targets, no `prefers-reduced-motion`, no skip link, **8 `innerHTML` calls**. | Desktop + `375px` mobile text wireframes approved at UX Gate. Geometry-preserving loading skeletons, 3 contextual empty states, `role="alert"` + Retry + field-level `aria-describedby` errors, `44px` touch targets, `prefers-reduced-motion`, skip link, **0 `innerHTML` calls** (`58` safe `textContent` updates). |
-| **Data, Security & Config** | Inline `CREATE TABLE` (no versioned migrations). `PORT=abc` silently parses to `NaN`. No `CSP` or `X-Frame-Options` headers. *(Good baseline: integer cents + `11/11` tests passing.)* | Versioned transactional migrations (`src/db/migrations.js`), fail-fast `loadConfig()` (`PORT`/`HOST`/`DB_PATH`), `Content-Security-Policy` + `X-Frame-Options: DENY` + `nosniff`, 64 KB body cap, `11/11` tests + `scripts/lint.js` + `scripts/check.js`. |
-| **Git & Repo Hygiene** | **0 commits, 0 branches.** All 12 files left untracked straight on `main`. | **4 clean feature branches** (`docs/initial-spec`, `feat/clients-ledger-core`, `feat/invoices-create-pay`, `feat/overdue-summary-polish`) merged `--no-ff` with Conventional Commits; clean working tree. |
-| **Deploy & Launch Readiness** | No `.env.example`, no `Dockerfile`, no rollback plan, no `<meta name="description">`, no Open Graph tags, no `favicon.svg` / `robots.txt`, no Ship Gate report. | Synced `.env.example`, `Dockerfile` + `.dockerignore` with `/api/health` healthcheck, Deploy & Rollback plan, full SEO/OG metadata + `favicon.svg` + `robots.txt`, binary **`PASS` Ship Gate Report**. |
+| Discovery and doc grounding | 0 questions asked. Silently added 5 unrequested features (5-currency dropdown, client notes, issue date, search bar, hard-`DELETE` routes for clients and invoices). No `SPEC.md` or `AGENTS.md`. | 6 grilling questions before writing code. Surfaced 4 `[Proposed Default]` items for approval. Grounded `SPEC.md` and 44-line `AGENTS.md` kept synced across slices. 0 hallucinated features. |
+| UX structure and states | No wireframes before coding. Plain `"Loading invoices..."` text (no skeletons), no global error Retry button, no field-level `aria-describedby` errors, no `44px` touch targets, no `prefers-reduced-motion`, no skip link, `8` `innerHTML` calls. | Desktop and `375px` mobile wireframes approved at UX Gate. Loading skeletons, 3 contextual empty states, `role="alert"` + Retry + `aria-describedby` errors, `44px` touch targets, `prefers-reduced-motion`, skip link, `0` `innerHTML` calls (`58` `textContent` updates). |
+| Data, security, and config | Inline `CREATE TABLE` (no versioned migrations). `PORT=abc` parses to `NaN`. No `CSP` or `X-Frame-Options` headers. (Good baseline: integer cents and `11/11` passing tests.) | Versioned transactional migrations (`src/db/migrations.js`), fail-fast `loadConfig()` (`PORT`/`HOST`/`DB_PATH`), `Content-Security-Policy` + `X-Frame-Options: DENY` + `nosniff`, 64 KB body cap, `11/11` tests, `scripts/lint.js`, and `scripts/check.js`. |
+| Git and repo hygiene | 0 commits, 0 branches. All 12 files left untracked on `main`. | 4 feature branches (`docs/initial-spec`, `feat/clients-ledger-core`, `feat/invoices-create-pay`, `feat/overdue-summary-polish`) merged `--no-ff` with Conventional Commits; clean working tree. |
+| Deploy and launch readiness | No `.env.example`, no `Dockerfile`, no rollback plan, no `<meta name="description">`, no Open Graph tags, no `favicon.svg` or `robots.txt`, no Ship Gate report. | Synced `.env.example`, `Dockerfile` + `.dockerignore` with `/api/health`, Deploy & Rollback plan, SEO/OG metadata + `favicon.svg` + `robots.txt`, `PASS` Ship Gate report. |
 
----
-
-## Exact Git History Diff
+## Git history diff
 
 **Without `spec2ship` (Baseline):**
 ```text
@@ -76,9 +70,7 @@ git status --short:
 (clean)
 ```
 
----
-
-## Exact File Tree Diff
+## File tree diff
 
 **Without `spec2ship` (12 files):**
 ```text
@@ -99,17 +91,15 @@ src/db/{clients-repo.js, database.js, invoices-repo.js, migrations.js}
 tests/{clients.test.js, invoices.test.js, overdue-and-ui.test.js}
 ```
 
----
+## Trade-offs observed
 
-## Honest Trade-Offs Observed
+* Baseline finished faster in raw turn count: 1 uninterrupted turn (~5 min, 12 files) with a working app and 11 passing tests. For a throwaway script or quick local prototype, that speed is fine.
+* `spec2ship` required 2 short approval pauses (~1–2 min of review) in exchange for zero unrequested features, synced docs, full UI states, XSS-safe DOM updates (`0` `innerHTML`), security headers, fail-fast env checks, reviewable feature branches, and a deploy/rollback plan.
 
-* **Baseline (`without-spec2ship`) was faster in raw turn count:** Finished in 1 uninterrupted turn (~5 min, 12 files) with a solid working app and 11 passing tests. For a quick throwaway script or local 10-minute prototype, baseline speed is fine.
-* **`spec2ship` trades 2 short human gate approvals (~1–2 min of review) for production discipline:** Zero unrequested features, grounded docs that stay in sync, real loading/empty/error/mobile states, XSS-safe DOM rendering (`0` `innerHTML`), security headers, fail-fast env validation, clean reviewable feature branches, and a verified deploy/rollback package.
+## Refinements folded back into `spec2ship`
 
----
+This benchmark surfaced three concrete gaps we fixed directly in the skills:
 
-## Refinements Made to `spec2ship` From This Benchmark
-
-Running this real A/B test caught two concrete improvements that were immediately rolled back into the skill:
-1. **`spec2ship-build` (`B-05`):** In strict sandboxes where loopback sockets are restricted, binding `127.0.0.1` inside unit tests caused `EPERM`. Updated `B-05` to recommend keeping core unit/handler tests runnable in-process while isolating live socket/browser checks in a dedicated smoke/E2E script (`B-08`).
-2. **`spec2ship-scope` (`S-06`):** Clarified that drafting `SPEC.md` and `AGENTS.md` for user review is encouraged prior to Scope Gate approval, while product code, scaffolding, and package installs remain strictly blocked until approved.
+1. **`spec2ship-build` (`B-05`):** Binding `127.0.0.1` inside unit tests hit `EPERM` in strict offline sandboxes. Updated `B-05` to keep unit and handler tests runnable in-process and isolate live socket/browser checks in a separate smoke/E2E step (`B-08`).
+2. **`spec2ship-scope` (`S-06`):** Clarified that drafting `SPEC.md` and `AGENTS.md` for user review is allowed before Scope Gate approval; only product code, scaffolding, and dependency installs stay blocked.
+3. **`spec2ship-ui` (`U-04`) and `spec2ship-ship` (`D-08`):** Added `scripts/check-viewport.mjs` for real CDP mobile/desktop rendering and added `UNVERIFIED` as a first-class status so static CSS reading can never produce a `PASS`.
