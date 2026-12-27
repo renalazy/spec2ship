@@ -50,7 +50,7 @@ Non-UI projects skip the UX Gate; stateless projects skip the Data Gate. Skip an
 * **U-03 (Four Mandatory States):** Design loading, empty, error, and populated states explicitly for every data-driven or interactive view.
 * **U-04 (Responsive & Touch First, Mechanically Verified):** Verify `375px`, `768px`, and `1280px` in a real browser via `skills/spec2ship-ui/scripts/check-viewport.mjs` (0px overflow, `>= 24px` hard and `>= 44px` recommended touch targets, `>= 16px` mobile inputs) and review every screenshot. Mark `UNVERIFIED` if no browser is available; never mark `PASS` from reading CSS alone.
 * **U-05 (Consistent Design Tokens):** Use a consistent typography scale, spacing ladder, and limited color palette (1 primary accent, neutral surfaces, semantic status colors).
-* **U-06 (No Generic AI Slop):** Avoid unearned glassmorphism, neon gradients, 3-card icon grids where a list or table works better, and fabricated testimonials or metrics.
+* **U-06 (No Generic AI UI Defaults):** Avoid unearned glassmorphism, neon gradients, 3-card icon grids where a list or table works better, and fabricated testimonials or metrics.
 * **U-07 (Accessible Interactive Craft):** Check body text contrast (`>= 4.5:1`), visible `:focus-visible` rings, semantic HTML/ARIA, linked form labels, and plain error messages.
 * **U-08 (Purposeful Motion):** Use short animations (`150–250ms`, `transform`/`opacity` only, honoring `prefers-reduced-motion`) to clarify spatial state changes rather than decorate.
 
