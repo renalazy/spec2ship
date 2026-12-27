@@ -9,7 +9,7 @@ Phase-gated workflow skills for AI coding agents, covering spec authoring throug
 3. **Messy git history:** Unstaged changes dumped onto `main` with unreviewable diffs and no verification output.
 4. **Localhost-only deploys:** Missing `.env.example` entries, hardcoded fallback secrets, unverified production starts, and no rollback plan.
 
-The suite uses 40 numbered rules (`S-01`–`D-08`), a rendered viewport check script ([check-viewport.mjs](./skills/spec2ship-ui/scripts/check-viewport.mjs)), and `PASS` / `FAIL` / `UNVERIFIED` gates where unrun checks cannot be marked `PASS`.
+The suite includes 40 numbered rules (`S-01`–`D-08`), an interactive lo-fi HTML wireframe shell ([WIREFRAME.template.html](./skills/spec2ship-ui/resources/WIREFRAME.template.html)), an adversarial code review prompt ([CODE-REVIEW-PROMPT.md](./skills/spec2ship-git/resources/CODE-REVIEW-PROMPT.md)), a rendered viewport check script ([check-viewport.mjs](./skills/spec2ship-ui/scripts/check-viewport.mjs)), and `PASS` / `FAIL` / `UNVERIFIED` gates where unrun checks cannot be marked `PASS`.
 
 > **Scope:** `spec2ship` covers engineering workflow, UX mechanics (flows, four UI states, accessibility, rendered viewport checks), git hygiene, and deploy readiness. Visual taste and motion craft belong to dedicated design skills; pair `spec2ship` with those when visual styling matters.
 
@@ -42,11 +42,11 @@ npx skills add renalazy/spec2ship -g --skill spec2ship-ship
 The agent walks through the lifecycle one gate at a time:
 
 1. **Scope Gate (`spec2ship-scope`):** Interviews you, drafts `SPEC.md` and `AGENTS.md` (separating *Confirmed* items from *Proposed Defaults*), and waits for approval before writing code.
-2. **UX Gate (`spec2ship-ui`):** Defines user flows, text wireframes, and loading/empty/error/mobile states before styling, then pauses for sign-off.
+2. **UX Gate (`spec2ship-ui`):** Maps user flows and builds a clickable grayscale HTML wireframe (toggling `1280px`, `768px`, and `375px` widths plus Populated, Loading, Empty, and Error states, or Figma frames if Figma MCP is connected). Waits for sign-off before UI coding.
 3. **Git and Plan (`spec2ship-git`):** Splits the spec into small vertical slices and cuts feature branches instead of working on `main`.
 4. **Data and Build Gates (`spec2ship-build`, `spec2ship-ui`):** Locks schema, migrations, and API contracts first, then builds one slice at a time with tests and live runtime checks.
-5. **Git Gate (`spec2ship-git`):** Runs lint, typecheck, tests, and build, reviews the diff against `SPEC.md`, and prepares Conventional Commits and a PR summary.
-6. **Ship Gate (`spec2ship-ship`):** Audits `.env.example`, secrets, production build, security, performance, rollback steps, and launch metadata, then outputs a `PASS` / `FAIL` / `UNVERIFIED` Ship Gate report.
+5. **Git Gate (`spec2ship-git`):** Runs lint, typecheck, tests, and build, then triggers a fresh-context code review (`G-06`) covering value and state risks, caching, sub-route metadata, i18n, and accessibility before preparing commits and a PR summary.
+6. **Ship Gate (`spec2ship-ship`):** Requires `G-06` to pass, then audits `.env.example`, secrets, production build, security, performance, rollback steps, and launch metadata before outputting a `PASS` / `FAIL` / `UNVERIFIED` Ship Gate report.
 
 ### 2. Work on an existing project (brownfield)
 
@@ -85,10 +85,10 @@ Because progress lives in repository files (`AGENTS.md`, `SPEC.md` or `docs/spec
 |---|---|---|---|
 | `spec2ship` | All 7 phases (orchestrator) | Step 0 Recon + Gate Routing | Gate order and cross-session resume |
 | `spec2ship-scope` | Phase 1: Scope, grounded docs, direction | `S-01`–`S-08` | **Scope Gate:** No code until `SPEC.md` and `AGENTS.md` are approved |
-| `spec2ship-ui` | Phases 1b & 4b: UX structure, states, viewport check | `U-01`–`U-08` + `check-viewport.mjs` | **UX Gate:** Flows, 4 states, and rendered `375px`/`768px`/`1280px` check (`PASS` / `FAIL` / `UNVERIFIED`) |
+| `spec2ship-ui` | Phases 1b & 4b: Visual lo-fi wireframes, states, viewport check | `U-01`–`U-08` + `WIREFRAME.template.html` + `check-viewport.mjs` | **UX Gate:** Visual lo-fi wireframe (HTML or Figma) before coding; rendered `375px`/`768px`/`1280px` check after coding |
 | `spec2ship-build` | Phases 3, 4 & 5: Data, slices, TDD, debugging | `B-01`–`B-08` | **Data Gate** and **Slice Gate:** Schema first; each slice verified live |
-| `spec2ship-git` | Phases 2 & 6: Plan, branches, review, merge | `G-01`–`G-08` | **Git Gate:** Branch per slice, command proof before done, clean PRs |
-| `spec2ship-ship` | Phases 5 & 7: Deploy readiness and product launch | `D-01`–`D-08` | **Ship Gate:** `PASS` / `FAIL` / `UNVERIFIED` production and launch report |
+| `spec2ship-git` | Phases 2 & 6: Plan, branches, fresh review, merge | `G-01`–`G-08` + `CODE-REVIEW-PROMPT.md` | **Git Gate:** Branch per slice, command proof, fresh-context adversarial code review, clean PRs |
+| `spec2ship-ship` | Phases 5 & 7: Deploy readiness and product launch | `D-01`–`D-08` | **Ship Gate:** Requires `G-06` review + `PASS` / `FAIL` / `UNVERIFIED` production and launch report |
 
 See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for the full 40-rule reference.
 

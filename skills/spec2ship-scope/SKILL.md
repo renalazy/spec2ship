@@ -47,7 +47,7 @@ Keep generic coding tutorials and copied skill manuals out of `AGENTS.md`.
 Drafting `SPEC.md` and `AGENTS.md` for review is fine, but do not scaffold projects, install dependencies, create source files, or start implementation until the user approves them (unless the user explicitly requests a labeled throwaway spike or opts out of planning).
 
 ### S-07: Same-branch doc sync
-When scope, routes, schema, env vars, or commands change during implementation, update `SPEC.md` (including its Change Log) and `AGENTS.md` in the same branch.
+When scope, routes, schema, env vars, or commands change during implementation, update `SPEC.md` (ticking completed `- [x]` requirement checkboxes and appending to its Change Log) and `AGENTS.md` in the same branch.
 
 ### S-08: Brownfield non-destruction and drift audit
 When invoked on an existing repo to adopt `spec2ship` or reconcile drifted docs:

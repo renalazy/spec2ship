@@ -7,9 +7,9 @@ description: >-
   messy diff on main, running a pre-merge code review, or preparing a pull request.
 ---
 
-# spec2ship-git: Branching, verified commits, and spec-backed review
+# spec2ship-git: Branching, verified commits, and independent code review
 
-Keep each vertical slice on its own branch, verify changes with real command output, review the diff against the spec, and package work into clean commits and PR summaries.
+Keep each vertical slice on its own branch, verify changes with real command output, run a fresh-context code review on the diff, and package work into clean commits and PR summaries.
 
 ## Rules (`G-01`–`G-08`)
 
@@ -42,12 +42,17 @@ Never claim a task, fix, or branch is done, passing, or ready to merge from memo
 * Run every applicable verification command in `AGENTS.md` (lint, typecheck, unit/integration tests, production build) after the final edit.
 * Report the exact commands run and actual pass/fail results. Fix failures before concluding.
 
-### G-06: Spec-backed code review
-Before merging or finishing a branch, review the full diff (`git diff main...HEAD`) against `SPEC.md` (or the active feature spec):
-1. **Spec alignment:** Every `[Confirmed]` requirement for this slice is implemented, and no `[Non-Goal]` creep slipped in.
-2. **Doc sync (`S-07`):** `SPEC.md`, `AGENTS.md`, and `.env.example` reflect any changes in this diff.
-3. **Code health:** No leftover debug logs, dead code, swallowed errors, hardcoded secrets, or unhandled edge cases.
-4. **Test coverage:** New behavior and bug fixes have matching verification.
+### G-06: Independent adversarial code review
+Before merging, pushing, or running the Ship Gate, run a fresh-context code review of the full branch diff (`git diff main...HEAD`) rather than relying on the builder agent's own self-check:
+* If a dedicated code-review skill (such as `requesting-code-review`) is installed, invoke it on the diff.
+* Otherwise, dispatch a fresh subagent or separate review context using [CODE-REVIEW-PROMPT.md](./resources/CODE-REVIEW-PROMPT.md).
+* Audit five areas:
+  1. **Critical value and state integrity:** unbounded numbers or quantities, `NaN`/`Infinity`, persisted-state validation (`localStorage`/DB hydration), duplicate keys, invalid or sold-out state transitions, uncancelled timers, and soft-navigation query sync.
+  2. **Spec, route, and i18n completeness:** confirmed requirements met, no `[Non-Goal]` creep, metadata/canonical/OG and `not-found` handling on every new route, and locale parity.
+  3. **Caching, security, and dead files:** cache-header scope, auth and input boundaries, unused assets, and leftover debug logs.
+  4. **Interactive accessibility edge cases:** dialog focus trap and restoration, scroll lock, `aria-describedby` form errors, and `44×44px` mobile controls.
+  5. **Doc sync (`S-07`):** completed checkboxes ticked in `SPEC.md`, Change Log updated, and `AGENTS.md` / `.env.example` synced.
+* Grade findings as **Critical**, **Important**, or **Minor**. Any unresolved Critical or Important finding blocks both the Git Gate and the Ship Gate. If no fresh review context could run, mark `G-06` `UNVERIFIED` (never `PASS`).
 
 ### G-07: Clean PR and integration summary
 Once a branch is verified and reviewed, provide a short PR/integration summary:
@@ -66,7 +71,7 @@ Never run `git push`, `git push --force`, `git reset --hard`, `git clean -fd`, o
 * [ ] Diff is atomic and free of unrelated churn or leaked secrets
 * [ ] Commits follow Conventional Commits
 * [ ] All `AGENTS.md` verification commands ran after the final edit and passed
-* [ ] Spec-backed diff review completed with no unresolved blocking findings
+* [ ] Independent fresh-context code review (`G-06`) ran after the last major edit with zero unresolved Critical or Important findings (otherwise mark `UNVERIFIED` or `FAIL`)
 * [ ] PR/integration summary delivered; no unrequested remote push performed
 
 ## Specialist interoperability

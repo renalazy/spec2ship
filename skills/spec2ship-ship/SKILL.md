@@ -51,16 +51,17 @@ For public-facing websites, landing pages, or web apps (mark `N/A` for private/i
 
 ### D-08: Honest Ship Gate verdict (`PASS` / `FAIL` / `UNVERIFIED`)
 Finish with a structured **Ship Gate Report** matching `spec2ship/resources/GATE-REPORT.template.md`:
-* Mark every applicable check `PASS`, `FAIL`, `UNVERIFIED`, or `N/A` with real evidence (commands run, files checked, URLs tested, screenshots inspected).
+* **Pre-ship review gate (`G-06`):** Confirm an independent fresh-context code review ran after the last major code edit (via `spec2ship-git` `G-06` or an installed review skill such as `requesting-code-review`) with zero unresolved Critical or Important findings. If no independent review ran, mark `G-06` `UNVERIFIED`.
+* Mark every applicable check `PASS`, `FAIL`, `UNVERIFIED`, or `N/A` with real evidence (commands run, files checked, URLs tested, screenshots inspected, review findings resolved).
 * Even one unresolved `FAIL` forces the overall verdict to `FAIL` until fixed or explicitly waived by the user with a recorded reason.
-* Never mark an unrun check as `PASS`. If a check could not execute (for example, no browser for rendered viewport checks or no Docker daemon for `Dockerfile` verification), mark it `UNVERIFIED` with the reason; an unresolved `UNVERIFIED` on a required check blocks an unconditional `PASS` until verified or waived.
+* Never mark an unrun check as `PASS`. If a check could not execute (for example, no browser for rendered viewport checks, no fresh review context for `G-06`, or no Docker daemon for `Dockerfile` verification), mark it `UNVERIFIED` with the reason; an unresolved `UNVERIFIED` on a required check blocks an unconditional `PASS` until verified or waived.
 
 ## Ship Gate output format
 
 Always include:
 1. **Verdict:** `PASS`, `FAIL`, or `PASS WITH WAIVERS`
 2. **Verification Evidence Table:** Real commands run and their results
-3. **Rule Checklist (`S-07`, `U-03`, `U-04`, `U-07`, `G-01`, `D-01`–`D-07`)** with evidence
+3. **Rule Checklist (`S-07`, `U-03`, `U-04`, `U-07`, `G-01`, `G-06`, `D-01`–`D-07`)** with evidence
 4. **Deploy & Rollback Summary:** Pre-deploy steps, smoke test, and rollback path (without running remote deploys unless asked)
 5. **Blocking Issues / Waivers:** Concrete fixes for every `FAIL` or `UNVERIFIED` item
 

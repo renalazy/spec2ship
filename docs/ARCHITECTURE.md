@@ -41,11 +41,11 @@ Non-UI projects skip the UX Gate; stateless projects skip the Data Gate. Skip an
 * **S-04 (Explicit Non-Goals):** List what is deliberately out of scope for this version.
 * **S-05 (Lean Project Truth):** Write a concise `AGENTS.md` (~30–80 lines) capturing real stack, layout, guardrails, deploy target, and verification commands.
 * **S-06 (No Code Before Scope Gate):** Drafting `SPEC.md` and `AGENTS.md` for review is fine; hold source files, scaffolding, and package installs until the user approves them.
-* **S-07 (Same-Branch Doc Sync):** When requirements or architecture change mid-build, update `SPEC.md` and `AGENTS.md` in the same branch.
+* **S-07 (Same-Branch Doc Sync):** When requirements or architecture change mid-build, update `SPEC.md` (ticking `- [x]` checkboxes and adding Change Log entries) and `AGENTS.md` in the same branch.
 * **S-08 (Brownfield Non-Destruction):** On existing repos, document the actual codebase first and report drift before changing conventions.
 
 ### `spec2ship-ui`: UX structure and rendered viewport checks (`U-01`–`U-08`)
-* **U-01 (Structure Before Styling):** Define the user goal, layout hierarchy (text wireframe), and navigation flow before choosing colors or styling.
+* **U-01 (Structure Before Styling):** Define the user goal, navigation flow, and a visual lo-fi wireframe (`skills/spec2ship-ui/resources/WIREFRAME.template.html` or Figma frames via Figma MCP) before choosing colors or writing app UI code.
 * **U-02 (One Primary Action Per Screen):** Give each screen or modal one clear primary action and demote secondary or destructive actions.
 * **U-03 (Four Mandatory States):** Design loading, empty, error, and populated states explicitly for every data-driven or interactive view.
 * **U-04 (Responsive & Touch First, Mechanically Verified):** Verify `375px`, `768px`, and `1280px` in a real browser via `skills/spec2ship-ui/scripts/check-viewport.mjs` (0px overflow, `>= 24px` hard and `>= 44px` recommended touch targets, `>= 16px` mobile inputs) and review every screenshot. Mark `UNVERIFIED` if no browser is available; never mark `PASS` from reading CSS alone.
@@ -70,7 +70,7 @@ Non-UI projects skip the UX Gate; stateless projects skip the Data Gate. Skip an
 * **G-03 (Atomic, Focused Diffs):** Scope each branch and commit to one logical change; keep unrelated refactors out.
 * **G-04 (Conventional Commits):** Use Conventional Commits (`feat(scope): ...`, `fix(scope): ...`, `docs(...)`, `refactor(...)`, `test(...)`).
 * **G-05 (Evidence Before Completion):** Run the repo's lint, typecheck, test, and build commands after the final edit and report actual results before claiming done.
-* **G-06 (Spec-Backed Code Review):** Review the full diff against `SPEC.md` for confirmed requirements, non-goals, dead code, and leaked secrets before merging.
+* **G-06 (Independent Adversarial Code Review):** Run a fresh-context diff review (via an installed review skill or `skills/spec2ship-git/resources/CODE-REVIEW-PROMPT.md`) checking critical value/state integrity, sub-route SEO/i18n, caching, security, a11y, and spec sync; any unresolved Critical or Important finding blocks Git Gate and Ship Gate.
 * **G-07 (Clean PR Packaging):** Write a concise PR summary covering what changed, why, verification commands, migration/env notes, and rollback path.
 * **G-08 (Explicit Push & Merge Consent):** Never run destructive git resets, force-pushes, or pushes to a remote without explicit user instruction.
 
@@ -82,4 +82,4 @@ Non-UI projects skip the UX Gate; stateless projects skip the Data Gate. Skip an
 * **D-05 (Migration & Rollback Safety):** Document deploy order, database migration steps, and a concrete rollback path for every release.
 * **D-06 (Pre-Ship Security & Perf Audit):** Check auth boundaries, CORS/CSRF/cookies, dependency advisories, asset sizes, queries, and initial load weight.
 * **D-07 (Product Website Launch Readiness):** For public sites/apps, check truthful copy, clear primary CTA, title/description/OG tags, canonical URLs, `robots`/`sitemap`, and structured data where applicable.
-* **D-08 (Honest Ship Gate Verdict):** End with a `PASS` / `FAIL` / `UNVERIFIED` Ship Gate report; any failing or unrun mandatory check blocks an unconditional `PASS` until fixed, verified, or waived by the user.
+* **D-08 (Honest Ship Gate Verdict):** Require independent code review (`G-06`) and end with a `PASS` / `FAIL` / `UNVERIFIED` Ship Gate report; any failing or unrun mandatory check blocks an unconditional `PASS` until fixed, verified, or waived by the user.

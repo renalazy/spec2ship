@@ -24,7 +24,8 @@
 | `U-03` | Loading, empty, error, populated, and mobile states verified | `PASS` / `FAIL` / `UNVERIFIED` / `N/A` | |
 | `U-04` | Rendered `375px`/`768px`/`1280px` check (`check-viewport.mjs`) + screenshot review | `PASS` / `FAIL` / `UNVERIFIED` / `N/A` | |
 | `U-07` | Contrast, keyboard focus, semantic labels, and accessibility checked | `PASS` / `FAIL` / `UNVERIFIED` / `N/A` | |
-| `G-01` | Feature branch, atomic Conventional Commits, diff reviewed | `PASS` / `FAIL` / `UNVERIFIED` | |
+| `G-01` | Feature branch, atomic Conventional Commits, clean working tree | `PASS` / `FAIL` / `UNVERIFIED` | |
+| `G-06` | Independent fresh-context code review (`0` Critical/Important unresolved) | `PASS` / `FAIL` / `UNVERIFIED` | |
 | `D-01` | `.env.example` synced with required env vars and validated on boot | `PASS` / `FAIL` / `UNVERIFIED` / `N/A` | |
 | `D-02` | Zero hardcoded secrets, keys, or private URLs in tracked files/diff | `PASS` / `FAIL` / `UNVERIFIED` | |
 | `D-04` | Error handling, error boundaries, and healthcheck/logging verified | `PASS` / `FAIL` / `UNVERIFIED` | |

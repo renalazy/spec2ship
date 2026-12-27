@@ -30,18 +30,18 @@ Run phases in order. Skip a gate only when its underlying concern does not exist
 | Phase | Owner module | Mandatory output | Hard gate |
 |---|---|---|---|
 | 1. Scope, grounded docs, direction | `spec2ship-scope` | `SPEC.md` (or feature spec) + `AGENTS.md` | **Gate 1 (Scope Gate):** No product code, scaffolding, or package installs until the user approves `SPEC.md` and `AGENTS.md`. |
-| 1b. UX structure and blueprint | `spec2ship-ui` | Screen flows, text wireframes, 4 UI states, design tokens | **Gate 2 (UX Gate):** Layout hierarchy and loading/empty/error/mobile states approved before UI coding or styling. |
+| 1b. UX structure and wireframe | `spec2ship-ui` | Screen flows, interactive HTML lo-fi wireframe (or Figma frames), 4 UI states, design tokens | **Gate 2 (UX Gate):** Visual wireframe proportions and loading/empty/error/mobile states approved before UI coding or styling. |
 | 2. Plan and git workspace | `spec2ship-git` | Ordered vertical-slice plan + feature branch (`feat/...`) | Never commit feature work directly onto `main`/`master`. |
 | 3. Data, schema, and contracts | `spec2ship-build` | Schema, indexes, constraints, migrations, API contracts | **Gate 3 (Data Gate):** Data model and server trust boundaries locked before wiring UI. |
 | 4. Build in vertical slices | `spec2ship-build`, `spec2ship-ui` | Working end-to-end slice (data → API → UI → tests) | Build one vertical slice at a time; reuse existing code first. |
 | 5. Debug, test, and audit | `spec2ship-build`, `spec2ship-ship` | Passing tests, root-cause fixes, live runtime and viewport check, a11y/perf/security pass | **Gate 4 (Slice Gate):** Each slice passes lint, typecheck, tests, and live verification before starting the next slice. |
-| 6. Review, git hygiene, and merge | `spec2ship-git` | Real command output, spec-backed diff review, Conventional Commits, PR summary | **Gate 5 (Git Gate):** Evidence before completion; explicit user consent before push or merge. |
-| 7. Deploy and product launch | `spec2ship-ship` | `.env.example`, zero secrets, prod build, rollback note, launch checks | **Gate 6 (Ship Gate):** `PASS` / `FAIL` / `UNVERIFIED` report using [GATE-REPORT.template.md](./resources/GATE-REPORT.template.md). |
+| 6. Review, git hygiene, and merge | `spec2ship-git` | Real command output, fresh-context adversarial code review (`G-06`), Conventional Commits, PR summary | **Gate 5 (Git Gate):** Evidence before completion; zero unresolved Critical/Important review findings; explicit user consent before push or merge. |
+| 7. Deploy and product launch | `spec2ship-ship` | `G-06` review passed, `.env.example`, zero secrets, prod build, rollback note, launch checks | **Gate 6 (Ship Gate):** `PASS` / `FAIL` / `UNVERIFIED` report using [GATE-REPORT.template.md](./resources/GATE-REPORT.template.md). |
 
 ## Modular delegation and standalone use
 
 * **Sibling modules:** When `spec2ship-scope`, `spec2ship-ui`, `spec2ship-build`, `spec2ship-git`, or `spec2ship-ship` are installed, invoke the owning module for each phase so its full 8-rule checklist runs. If only the core `spec2ship` skill is installed, enforce the gates in the table above directly.
-* **Specialist interoperability:** `spec2ship` has no hard third-party dependencies. If domain-specialist skills or tools are installed (framework performance, PostgreSQL tuning, visual/motion craft, Playwright E2E, SEO, GitHub CLI, or live documentation MCPs), let them handle domain specifics while `spec2ship` enforces phase order and gates.
+* **Specialist interoperability:** `spec2ship` has no hard third-party dependencies. If domain-specialist skills or tools are installed (framework performance, PostgreSQL tuning, visual/motion craft, Figma MCP, Playwright E2E, dedicated code-review skills, SEO, GitHub CLI, or live documentation MCPs), let them handle domain specifics while `spec2ship` enforces phase order and gates.
 
 ## Core non-negotiables
 

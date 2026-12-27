@@ -3,5 +3,6 @@ node_modules/
 *.log
 .env
 .env.local
+.spec2ship/
 benchmarks/runs/*/without-spec2ship/
 benchmarks/runs/*/with-spec2ship/

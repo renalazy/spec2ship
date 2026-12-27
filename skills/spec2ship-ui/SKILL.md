@@ -20,10 +20,12 @@ Skip this module for non-UI projects such as headless APIs or CLIs.
 ## Rules (`U-01`–`U-08`)
 
 ### U-01: Structure before styling
-Before writing CSS or picking palettes, write a short UX Blueprint for each new or changed screen:
-* **User goal:** What the user is trying to do on this screen in one sentence.
-* **Entry and exit flow:** Where the user comes from and what happens on success or cancel.
-* **Layout hierarchy:** A quick ASCII/text wireframe showing navigation, primary canvas, secondary controls, and visual priority order.
+Before writing CSS, picking palettes, or scaffolding UI components, draw the layout in a visual wireframe:
+* **User goal:** What the user is trying to do on each screen in one sentence.
+* **Entry and exit flow:** Where the user arrives from and what happens on success or cancel.
+* **Visual lo-fi wireframe (default for any new page or multi-section UI):** Build a throwaway grayscale HTML wireframe from [WIREFRAME.template.html](./resources/WIREFRAME.template.html) at `.spec2ship/wireframes/<slug>.html` (add `.spec2ship/` to `.gitignore`). Match the planned section ratios, media aspect ratios, and realistic copy lengths, with controls to switch widths (`1280px`, `768px`, `375px`) and all four `U-03` states (`Populated`, `Loading`, `Empty`, `Error`). Open it in a browser or render `1280x800` and `375x812` previews with [scripts/check-viewport.mjs](./scripts/check-viewport.mjs) so the user approves proportions and mobile stacking before app coding starts.
+* **Optional Figma wireframes:** If Figma MCP is connected and the user prefers Figma, create or inspect editable lo-fi frames there instead of (or alongside) the HTML wireframe.
+* **ASCII fallback:** Use short text wireframes only for small single-component tweaks, terminal UIs, or environments where visual preview is unavailable.
 
 ### U-02: One primary action per screen
 Give each screen or modal one clear primary action (a dominant CTA or focal workspace). Demote secondary and destructive actions so the user does not face a flat row of equal buttons.
@@ -78,11 +80,11 @@ Use motion to clarify state changes without slowing the user down:
 
 ## UX Gate exit criteria
 
-* [ ] Screen goals, navigation flows, and text wireframes drafted and approved before UI coding
+* [ ] Screen goals, navigation flows, and visual lo-fi wireframes (interactive HTML from `WIREFRAME.template.html` or Figma frames; ASCII only for tiny tweaks) reviewed and approved before UI coding
 * [ ] One clear primary action per screen
 * [ ] Loading, empty, error, populated, and mobile reflow behaviors specified
 * [ ] Design tokens (or existing brownfield design system) applied consistently
 * [ ] After implementation: `scripts/check-viewport.mjs` exited `0` across `375x812`, `768x1024`, and `1280x800` and every saved screenshot was visually inspected (if the check could not run, mark `UNVERIFIED`, never `PASS`)
 
 ## Specialist interoperability
-`spec2ship-ui` focuses on UX mechanics, states, accessibility, and rendered viewport checks. When aesthetic, typography, design-system, or motion skills are installed, let them lead visual craft and animation physics while `spec2ship-ui` enforces `U-01`–`U-08` and the UX Gate.
+`spec2ship-ui` focuses on UX mechanics, visual lo-fi wireframing, states, accessibility, and rendered viewport checks. When Figma MCP is connected, use it for Figma frame workflows if the user prefers. When aesthetic, typography, design-system, or motion skills are installed, let them lead visual craft and animation physics while `spec2ship-ui` enforces `U-01`–`U-08` and the UX Gate.

@@ -31,11 +31,7 @@
 - **Primary user flows:** <Flow 1 → Flow 2>
 - **Screens and primary actions:**
   - `<Screen Name>`: primary action `<Action>` | states: Loading / Empty / Error / Populated / Mobile
-- **Layout sketch:**
-  ```text
-  [Header: Brand | Primary Nav | Action]
-  [Main Workspace: Primary focal area]
-  ```
+- **Visual lo-fi wireframe:** `<.spec2ship/wireframes/<slug>.html or Figma frame URL>` (reviewed at `1280px` and `375px` before UI coding)
 
 ## 6. Vertical slice plan
 1. **Slice 1 (`feat/<slug>`):** <End-to-end verifiable vertical slice>
